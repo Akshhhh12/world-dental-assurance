@@ -1,0 +1,132 @@
+@font-face {
+  font-family: Manrope;
+  src: url(assets/manrope.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  color: #0c2753;
+  font-family: Manrope, system-ui, sans-serif;
+  background: radial-gradient(ellipse at 50% 29%, #e3f0ff, #fff 69%);
+}
+
+main {
+  --size: min(27vw, 42vh, 27rem);
+  --size: min(27vw, 42svh, 27rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  padding: 2.5rem 0;
+  overflow: hidden;
+}
+
+.art {
+  position: relative;
+  width: 100%;
+  height: var(--size);
+  pointer-events: none;
+}
+.art > * {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.map {
+  width: min(80%, calc(var(--size) * 3.15));
+  aspect-ratio: 1000/390;
+  top: -11%;
+  background: url(assets/world.svg) center/contain no-repeat;
+  mask-image: linear-gradient(#000 35%, transparent 97%);
+  opacity: .25;
+}
+.waves {
+  top: 50%;
+  width: 100%;
+  height: 129%;
+  filter: blur(.36px);
+  transform: translate(-50%, -50%);
+  display: flex;
+}
+.waves::before, .waves::after {
+  content: "";
+  flex: 1;
+  background: url(assets/saffron.svg) center/100% 100% no-repeat;
+}
+.waves::after {
+  background-image: url(assets/green.svg);
+  transform: scaleX(-1);
+}
+.shadow {
+  bottom: -5%;
+  width: calc(var(--size) * .83);
+  height: 13%;
+  background: radial-gradient(ellipse, #244a7c47, #4a78ab21 38%, transparent 70%);
+  filter: blur(5px);
+}
+.molar {
+  width: var(--size);
+  height: 100%;
+  top: -5%;
+}
+canvas { width: 100%; height: 100%; display: block; }
+
+h1 {
+  font-size: clamp(2rem, 5.05vw, 5.5rem);
+  line-height: 1.13;
+  letter-spacing: -.04em;
+  word-spacing: .03em;
+  font-weight: 660;
+  margin: .65em 4% 0;
+}
+p {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  margin: 1.7em 0 0;
+  font-size: clamp(.875rem, 1.18vw, 1.35rem);
+  line-height: 1.6;
+  font-weight: 650;
+  color: #30496a;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+p::before, p::after {
+  content: "";
+  width: 4.4em;
+  height: 2px;
+  background-color: #ff932d;
+}
+p::after { background-color: #168341; margin-left: -.32em; }
+
+@media (max-aspect-ratio: 11/10) {
+  main { --size: min(41vw, 38svh); }
+  .map { width: 109%; }
+  h1 { font-size: max(2rem, 6.4vw); }
+}
+@media (max-width: 42rem) {
+  main { --size: min(61vw, 39svh); }
+  .map { width: min(142%, calc(var(--size) * 3.3)); top: -3%; }
+  .waves { height: 97%; width: 118%; }
+  h1 { font-size: max(1.7rem, 10.2vw); margin-top: .9em; }
+  h1 span { display: block; }
+  p { font-size: clamp(.75rem, 3.25vw, 1rem); gap: 1em; letter-spacing: .24em; }
+  p::before, p::after { width: 10vw; }
+}
+
+.molar:not(.ready) { background: url(assets/enamel.webp) center/contain no-repeat; }
+@media (max-height: 25rem) and (orientation: landscape) {
+  main { padding-block: 1rem; }
+  h1 { font-size: clamp(1.6rem, 5vw, 3rem); }
+  h1 span { display: inline; }
+  p { margin-top: 1em; }
+}
+@media (forced-colors: active) {
+  .art { display: none; }
+}
